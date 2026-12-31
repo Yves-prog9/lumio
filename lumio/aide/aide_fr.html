@@ -1,0 +1,115 @@
+<html><head><meta charset="utf-8">
+<style>
+body { font-family: sans-serif; font-size: 10pt; }
+h1 { color: #1d3a55; }
+h2 { color: #1d3a55; margin-top: 18px; }
+td, th { padding: 3px 6px; }
+th { background: #e6edf3; text-align: left; }
+.leg { color: #555; font-style: italic; }
+.toc a { text-decoration: none; }
+</style></head><body>
+
+<h1>Lumio — aide</h1>
+<p>Lumio contrôle et retouche la couche des aires de vaccination d’une zone de santé, puis l’adapte au microplan.
+il travaille toujours sur une <b>copie GeoPackage</b> : la couche d’origine ne change pas, chaque correction est notée dans un journal et presque tout s’annule.
+Les équipes et cibles du microplan sont reprises telles quelles ; la population GRID3 sert seulement à placer la cible sur la carte.</p>
+
+<p class="toc"><a href="#demarrer">1. Démarrer</a> · <a href="#panneau">2. Le panneau</a> · <a href="#terrain">3. Contrôles de terrain</a> ·
+<a href="#microplan">4. Adapter au microplan</a> · <a href="#retoucher">5. Retoucher les équipes</a> ·
+<a href="#georef">6. Géoréférencer</a> · <a href="#export">7. Rapport et export</a> · <a href="#problemes">8. Problèmes fréquents</a> · <a href="#traces">9. Traces GPS</a></p>
+
+<h2><a name="demarrer"></a>1. Démarrer</h2>
+<p>Cliquer sur l’icône Lumio (barre d’outils <b>Lumio</b>, à cocher dans Vue › Barres d’outils), choisir la couche des <b>aires de vaccination</b>, puis <b>Ouvrir le contrôle</b>. Lumio crée la copie de travail (par exemple <i>aires_controlees.gpkg</i>) et ouvre le panneau à droite de la carte. Le choix <b>FR | EN</b> change la langue à tout moment.</p>
+<p><img src="lancement.png" width="460"></p>
+<p>Tous les autres réglages sont dans <b>Sources…</b>, en haut du panneau : microplan, population (raster GRID3 ou localités), rivières, <b>limites des aires de santé</b>, <b>liste officielle des équipes</b> et seuils (étalement, charge). Ils sont gardés d’une séance à l’autre.</p>
+<p>Champs reconnus automatiquement, même mal écrits : zonesante, airesante, team_code (ou code_source), unique_id, ea_id_as (ou ea_id_es), equipes. Les champs unique_id, ea_id_as et equipes manquants sont créés et calculés.</p>
+
+<h2><a name="panneau"></a>2. Le panneau : trois étapes</h2>
+<p>Le panneau suit l’ordre du travail : <b>1 Contrôler</b>, <b>2 Retoucher</b>, <b>3 Superviser</b>. La liste montre les points à vérifier ; un clic sur une ligne zoome dessus. Les filtres (zone, aire, équipe, type) réduisent la liste. En dessous de la tolérance (10 m² par défaut), un chevauchement est ignoré. Le nom complet de chaque bouton s’affiche au survol.</p>
+<p><img src="panneau.png" width="300"></p>
+<table border="1" cellspacing="0">
+<tr><th>Bouton</th><th>Ce qu’il fait</th></tr>
+<tr><td>Examiner</td><td>Ouvre le cas choisi avec la correction proposée.</td></tr>
+<tr><td>Tout corriger</td><td>Corrige d’un coup tous les cas visibles du même type, avec aperçu.</td></tr>
+<tr><td>Recalculer</td><td>Relance tous les contrôles, y compris ceux de terrain, après une modification.</td></tr>
+<tr><td>Liste des équipes</td><td>Compare les polygones à un fichier CSV ou Excel des équipes.</td></tr>
+<tr><td>Autres… (Retoucher)</td><td>Liste localité → équipe, re-coder les doublons, comparer aux limites des aires de santé, couleurs, champs.</td></tr>
+<tr><td>En bas</td><td>Annuler (plusieurs niveaux), Rapport Excel, Export final.</td></tr>
+</table>
+
+<h2><a name="terrain"></a>3. Contrôles de terrain</h2>
+<p>Dans « Contrôler », chaque bouton de terrain montre son chiffre ; un clic ouvre la liste (avec <b>Corriger</b> pour les fentes). <b>Recalculer</b> relance tous les contrôles. Il faut d’abord indiquer dans <b>Sources…</b> le microplan du MCZ (Excel avec AS, POP, CIBLE, EQUIPE) et la population.</p>
+<p><img src="terrain.png" width="320"></p>
+<table border="1" cellspacing="0">
+<tr><th>Contrôle</th><th>Ce qui est signalé</th></tr>
+<tr><td>Fentes</td><td>Traits fins dans une équipe ou écart de moins de 50 cm entre deux voisines. <b>Corriger</b> les referme.</td></tr>
+<tr><td>Équipes entremêlées</td><td>Deux équipes de la même aire dans le même secteur.</td></tr>
+<tr><td>Équipe trop étalée</td><td>Un morceau au-delà du seuil (2 km par défaut) du reste de l’équipe.</td></tr>
+<tr><td>À cheval sur une rivière</td><td>Équipe des deux côtés d’un cours d’eau (choisir la couche avec <b>Rivières…</b>).</td></tr>
+<tr><td>Charge de travail</td><td>Cible de l’équipe à plus de 30 % (réglable) de la moyenne de l’aire.</td></tr>
+<tr><td>Superficie</td><td><b>Remplir</b> écrit la surface en m² dans le champ area.</td></tr>
+</table>
+
+<h2><a name="microplan"></a>4. Adapter une aire au microplan</h2>
+<p>Bouton <b>Microplan</b> Rien n’est modifié avant <b>Appliquer</b>.</p>
+<ol>
+<li>Choisir l’aire de santé ; le nombre d’équipes voulues vient du microplan (modifiable).</li>
+<li>Lumio part du découpage existant : seules les équipes nécessaires sont partagées ou fusionnées. Aucun polygone n’est coupé : une équipe est faite de polygones entiers. Un polygone trop lourd pour une seule équipe est signalé.</li>
+<li><b>Proposer</b>, contrôler la carte et le tableau, puis <b>Appliquer à la couche</b>.</li>
+</ol>
+<p><img src="adapter.png" width="560"></p>
+<p class="leg">Lufira, 12 → 16 équipes : 8 équipes restent inchangées.</p>
+<p><img src="apercu.png" width="360"></p>
+<p><b>Codes d’équipe</b> : une équipe qui garde au moins 20 % de sa population garde son code ; les nouvelles reprennent d’abord les numéros libérés.
+Double-cliquer un code dans le tableau pour saisir celui choisi par l’IT. Un code vide ou en double bloque Appliquer. « Annuler la dernière correction » remet l’ancien découpage.</p>
+
+<h2><a name="retoucher"></a>5. Retoucher les équipes</h2>
+<table border="1" cellspacing="0">
+<tr><th>Bouton (Retoucher)</th><th>Ce qu’il fait</th></tr>
+<tr><td>Éclater les aires sélectionnées</td><td>Un polygone par morceau.</td></tr>
+<tr><td>Rattacher les morceaux sélectionnés à une équipe…</td><td>Donne les morceaux à une équipe de la même aire.</td></tr>
+<tr><td>Regrouper les morceaux par équipe</td><td>Refait un polygone multipartie par équipe.</td></tr>
+<tr><td>Autres… › Rattacher d’après une liste localité → équipe…</td><td>Chaque morceau va à l’équipe de sa localité la plus proche (1,5 km au plus).</td></tr>
+</table>
+<p>Méthode type : Éclater › sélectionner les morceaux › Rattacher › Regrouper. Tout s’annule.</p>
+
+<h2><a name="georef"></a>6. Géoréférencer une carte d’IT</h2>
+<ol>
+<li>Bouton <b>Géoréférencer</b>, puis <b>Ouvrir une image ou un PDF…</b></li>
+<li>Double-cliquer un lieu sur l’image, puis le choisir dans <b>Lieux de référence</b> ou le cliquer sur la carte QGIS.</li>
+<li>4 à 6 points bien répartis pour une carte imprimée (méthode <b>Affine</b>) ; au moins 6 pour un croquis (méthode <b>Souple</b>).</li>
+<li><b>Caler et ajouter la carte</b> : la carte est ajoutée en transparence sous les autres couches.</li>
+</ol>
+<p>Un point dont l’erreur (en mètres) est bien plus grande que les autres est sans doute mal placé.</p>
+
+<h2><a name="export"></a>7. Rapport et export</h2>
+<p><b>Rapport Excel…</b> : résumé, avant/après, corrections, comparaison à la liste, problèmes restants et contrôles de terrain.<br>
+<b>Exporter la couche finale</b> : GeoPackage avec fid, zonesante, airesante, equipes, unique_id, ea_id_as, team_code.</p>
+
+<h2><a name="problemes"></a>8. Problèmes fréquents</h2>
+<table border="1" cellspacing="0">
+<tr><th>Situation</th><th>Que faire</th></tr>
+<tr><td>Correction refusée « nouvelle anomalie »</td><td>Pour un chevauchement, retirer la zone de l’autre polygone (Lumio le propose).</td></tr>
+<tr><td>Charge de travail « — »</td><td>Déclarer le microplan et la population dans Sources…</td></tr>
+<tr><td>Équipes voulues vide</td><td>Nom d’aire différent dans le microplan : saisir le nombre à la main.</td></tr>
+<tr><td>Modification à la main non vue</td><td>Recalculer.</td></tr>
+<tr><td>Deux icônes Atlas Santé et Lumio</td><td>Désinstaller Atlas Santé.</td></tr>
+</table>
+<h2><a name="traces"></a>9. Traces GPS des équipes</h2>
+<p>Bouton <b>Traces GPS · fiche · présentation</b> (étape 3, Superviser). Elle utilise les positions des équipes (par exemple les Vaccine Buddy exportés de GTS) : une couche de points avec le code équipe et la date et heure.</p>
+<ul>
+<li>Un <b>arrêt</b> = au moins 10 min dans un rayon de 50 m. Les trajets ne comptent pas.</li>
+<li>Le <b>point de départ commun</b> (où au moins 4 équipes commencent ou finissent la journée) est ignoré.</li>
+<li>Chaque polygone garde sa forme ; il reçoit le temps d’arrêt de chaque équipe (marge de 50 m).</li>
+</ul>
+<table border="1" cellspacing="0"><tr><th>Statut</th><th>Signification</th></tr>
+<tr><td>confirmé</td><td>L’équipe de la couche y a fait au moins 60 % du temps.</td></tr>
+<tr><td>autre équipe</td><td>Une autre équipe de la même aire y a fait au moins 60 % du temps : rattachement proposé.</td></tr>
+<tr><td>autre aire</td><td>Travaillé surtout par une équipe d’une autre aire : signalé seulement.</td></tr>
+<tr><td>travail en commun</td><td>Deux équipes au-dessus de 30 % : à trancher par l’IT.</td></tr>
+<tr><td>non visité</td><td>Moins de 10 min d’arrêt.</td></tr></table>
+<p>Décochez les rattachements que l’IT ne valide pas, puis <b>Appliquer les rattachements cochés</b>. « Annuler » remet la couche comme avant.</p>
+<p><b>Fiche de supervision…</b> écrit un classeur Excel (résumé, aires de santé, équipes avec alertes, morceaux non visités, détail par jour ; les comptes se font par équipe, une aire de vaccination par équipe) un PDF avec une carte par aire, et une <b>présentation PowerPoint</b> de 7 diapos (chiffres clés, entonnoir, carte des aires de santé, progression par jour, quatre cases visites × température, aires de santé à suivre) dont les graphiques restent modifiables dans PowerPoint. Indiquez la couche des limites des aires de santé pour que la carte en suive la forme. Le tout : vert = visité par son équipe, orange = par une autre équipe, rouge = non visité.</p>
+<p>Si la couche a un champ de température (par exemple <i>temp_c</i> des Vaccine Buddy), choisissez-le : la fiche ajoute les feuilles <b>Température</b> (temps passé sous 2 °C, entre 2 et 8 °C, entre 8 et 25 °C, au-dessus de 25 °C, maximum, plus long épisode au-dessus de 25 °C, par équipe) et <b>Température par heure</b>. Les mesures en dessous de -30 °C ou au-dessus de 60 °C sont ignorées.</p>
+<p class="leg">Lumio 3.1.0 · Yves Lumbu</p>
+</body></html>

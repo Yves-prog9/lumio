@@ -1,0 +1,115 @@
+<html><head><meta charset="utf-8">
+<style>
+body { font-family: sans-serif; font-size: 10pt; }
+h1 { color: #1d3a55; }
+h2 { color: #1d3a55; margin-top: 18px; }
+td, th { padding: 3px 6px; }
+th { background: #e6edf3; text-align: left; }
+.leg { color: #555; font-style: italic; }
+.toc a { text-decoration: none; }
+</style></head><body>
+
+<h1>Lumio — help</h1>
+<p>Lumio checks and edits the vaccination-area layer of a health zone, then adapts it to the microplan.
+It always works on a <b>GeoPackage copy</b>: the original layer never changes, every fix is written to a log, and almost everything can be undone.
+Microplan teams and targets are used as they are; GRID3 population is only used to place the target on the map.</p>
+
+<p class="toc"><a href="#demarrer">1. Getting started</a> · <a href="#panneau">2. The panel</a> · <a href="#terrain">3. Field checks</a> ·
+<a href="#microplan">4. Adapt to the microplan</a> · <a href="#retoucher">5. Edit teams</a> ·
+<a href="#georef">6. Georeference</a> · <a href="#export">7. Report and export</a> · <a href="#problemes">8. Common problems</a> · <a href="#traces">9. GPS tracks</a></p>
+
+<h2><a name="demarrer"></a>1. Getting started</h2>
+<p>Click the Lumio icon (<b>Lumio</b> toolbar, enable it in View › Toolbars), choose the <b>vaccination areas</b> layer, then <b>Open the check</b>. Lumio creates the working copy (for example <i>aires_controlees.gpkg</i>) and opens the panel next to the map. The <b>FR | EN</b> box switches the language at any time.</p>
+<p><img src="en_lancement.png" width="460"></p>
+<p>All other settings are in <b>Sources…</b> at the top of the panel: microplan, population (GRID3 raster or localities), rivers, <b>health area boundaries</b>, <b>official team list</b> and thresholds (spread, workload). They are kept between sessions.</p>
+<p>Fields recognised automatically, even misspelled: zonesante, airesante, team_code (or code_source), unique_id, ea_id_as (or ea_id_es), equipes. Missing unique_id, ea_id_as and equipes fields are created and calculated.</p>
+
+<h2><a name="panneau"></a>2. The panel: three steps</h2>
+<p>The panel follows the order of work: <b>1 Check</b>, <b>2 Edit</b>, <b>3 Supervise</b>. The list shows the points to check; clicking a row zooms to it. Filters (zone, area, team, type) narrow the list. Overlaps below the tolerance (10 m² by default) are ignored. Each button’s full name shows on hover.</p>
+<p><img src="en_panneau.png" width="300"></p>
+<table border="1" cellspacing="0">
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td>Review</td><td>Opens the selected case with the proposed fix.</td></tr>
+<tr><td>Fix all</td><td>Fixes all visible cases of the same type at once, with a preview.</td></tr>
+<tr><td>Recalculate</td><td>Runs all checks again, including field checks, after an edit.</td></tr>
+<tr><td>Team list</td><td>Compares polygons with a CSV or Excel team file.</td></tr>
+<tr><td>More… (Edit)</td><td>Locality → team list, recode duplicates, compare with health area boundaries, colours, fields.</td></tr>
+<tr><td>Bottom</td><td>Undo (several levels), Excel report, Final export.</td></tr>
+</table>
+
+<h2><a name="terrain"></a>3. Field checks</h2>
+<p>Under “Check”, each field button shows its count; a click opens the list (with <b>Fix</b> for slits). <b>Recalculate</b> runs all checks again. First set the zone microplan (Excel with AS, POP, CIBLE, EQUIPE) and the population in <b>Sources…</b>.</p>
+<p><img src="en_terrain.png" width="320"></p>
+<table border="1" cellspacing="0">
+<tr><th>Check</th><th>What is flagged</th></tr>
+<tr><td>Slits</td><td>Thin lines inside a team, or a gap under 50 cm between two neighbours. <b>Fix</b> closes them.</td></tr>
+<tr><td>Intermixed teams</td><td>Two teams of the same area in the same sector.</td></tr>
+<tr><td>Team too spread out</td><td>A piece beyond the threshold (2 km by default) from the rest of the team.</td></tr>
+<tr><td>Across a river</td><td>A team on both banks of a river (choose the layer with <b>Rivers…</b>).</td></tr>
+<tr><td>Workload</td><td>Team target more than 30 % (adjustable) from the area average.</td></tr>
+<tr><td>Area</td><td><b>Fill</b> writes the surface in m² in the area field.</td></tr>
+</table>
+
+<h2><a name="microplan"></a>4. Adapt a health area to the microplan</h2>
+<p>Button <b>Microplan</b> Nothing changes before <b>Apply</b>.</p>
+<ol>
+<li>Choose the health area; the number of teams wanted comes from the microplan (editable).</li>
+<li>Lumio starts from the existing split: only the teams that need it are split or merged. No polygon is ever cut: a team is made of whole polygons. A polygon too heavy for one team is flagged.</li>
+<li><b>Propose</b>, check the map and the table, then <b>Apply to the layer</b>.</li>
+</ol>
+<p><img src="en_adapter.png" width="560"></p>
+<p class="leg">Lufira, 12 → 16 teams: 8 teams stay unchanged.</p>
+<p><img src="apercu.png" width="360"></p>
+<p><b>Team codes</b>: a team that keeps at least 20 % of its population keeps its code; new teams first take the freed numbers.
+Double-click a code in the table to enter the one chosen by the IT. An empty or duplicate code blocks Apply. “Undo last fix” restores the previous split.</p>
+
+<h2><a name="retoucher"></a>5. Edit teams</h2>
+<table border="1" cellspacing="0">
+<tr><th>Button (Edit)</th><th>What it does</th></tr>
+<tr><td>Explode selected areas</td><td>One polygon per piece.</td></tr>
+<tr><td>Attach the selected pieces to a team…</td><td>Gives the pieces to a team of the same area.</td></tr>
+<tr><td>Regroup pieces by team</td><td>Rebuilds one multipart polygon per team.</td></tr>
+<tr><td>More… › Attach from a locality → team list…</td><td>Each piece goes to the team of its nearest locality (1.5 km at most).</td></tr>
+</table>
+<p>Typical sequence: Explode › select the pieces › Attach › Regroup. Everything can be undone.</p>
+
+<h2><a name="georef"></a>6. Georeference an IT map</h2>
+<ol>
+<li>Button <b>Georeference</b>, then <b>Open an image or a PDF…</b></li>
+<li>Double-click a place on the image, then choose it in <b>Reference places</b> or click it on the QGIS map.</li>
+<li>4 to 6 well-spread points for a printed map (<b>Affine</b>); at least 6 for a sketch (<b>Flexible</b>).</li>
+<li><b>Fit and add the map</b>: the map is added semi-transparent below the other layers.</li>
+</ol>
+<p>A point whose error (in metres) is much larger than the others is probably misplaced.</p>
+
+<h2><a name="export"></a>7. Report and export</h2>
+<p><b>Excel report…</b>: summary, before/after, fixes, list comparison, remaining problems and field checks.<br>
+<b>Export the final layer</b>: GeoPackage with fid, zonesante, airesante, equipes, unique_id, ea_id_as, team_code.</p>
+
+<h2><a name="problemes"></a>8. Common problems</h2>
+<table border="1" cellspacing="0">
+<tr><th>Situation</th><th>What to do</th></tr>
+<tr><td>Fix refused “new anomaly”</td><td>For an overlap, remove the shared area from the other polygon (Lumio offers it).</td></tr>
+<tr><td>Workload shows “—”</td><td>Set the microplan and population in Sources…</td></tr>
+<tr><td>Teams wanted is empty</td><td>The area name differs in the microplan: enter the number by hand.</td></tr>
+<tr><td>Manual edit not taken into account</td><td>Recalculate.</td></tr>
+<tr><td>Two icons, Atlas Santé and Lumio</td><td>Uninstall Atlas Santé.</td></tr>
+</table>
+<h2><a name="traces"></a>9. Teams’ GPS tracks</h2>
+<p>Button <b>GPS tracks · sheet · presentation</b> (step 3, Supervise). It uses the teams’ positions (for example Vaccine Buddy exported from GTS): a point layer with the team code and the date-time.</p>
+<ul>
+<li>A <b>stop</b> = at least 10 min within 50 m. Travel does not count.</li>
+<li>The <b>shared starting point</b> (where at least 4 teams start or end the day) is ignored.</li>
+<li>Each polygon keeps its shape; it receives each team’s stop time (50 m margin).</li>
+</ul>
+<table border="1" cellspacing="0"><tr><th>Status</th><th>Meaning</th></tr>
+<tr><td>confirmed</td><td>The layer’s team spent at least 60 % of the time there.</td></tr>
+<tr><td>another team</td><td>Another team of the same area spent at least 60 % of the time there: attachment proposed.</td></tr>
+<tr><td>another area</td><td>Mostly worked by a team from another area: flagged only.</td></tr>
+<tr><td>shared work</td><td>Two teams above 30 %: the IT decides.</td></tr>
+<tr><td>not visited</td><td>Less than 10 min of stops.</td></tr></table>
+<p>Untick the attachments the IT does not confirm, then <b>Apply ticked attachments</b>. “Undo” restores the layer.</p>
+<p><b>Supervision sheet…</b> writes an Excel workbook (summary, areas, teams with alerts, polygons not visited, per-day detail) a PDF with one map per area, and a 7-slide <b>PowerPoint presentation</b> (key figures, funnel, health-area map, day-by-day progress, coverage × temperature quadrant, health areas to follow) whose charts stay editable in PowerPoint. Choose the health-area boundary layer so the map follows their shape. All of it: green = visited by its team, orange = by another team, red = not visited.</p>
+<p>If the layer has a temperature field (for example Vaccine Buddy <i>temp_c</i>), choose it: the sheet adds <b>Temperature</b> (time below 2 °C, 2–8 °C, 8–25 °C, above 25 °C, maximum, longest episode above 25 °C, per team) and <b>Temperature by hour</b>. Readings below -30 °C or above 60 °C are ignored.</p>
+<p class="leg">Lumio 3.1.0 · Yves Lumbu</p>
+</body></html>
