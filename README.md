@@ -51,4 +51,4 @@ GNU GPL v2 ou ultérieure — voir `lumio/LICENSE`.
 
 ## Auteur
 
-**Yves Lumbu** — Master en géomatique.
+**Yves Lumbu** — spécialiste SIG (QGIS, R), campagnes de vaccination.
