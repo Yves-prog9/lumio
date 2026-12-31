@@ -55,7 +55,7 @@ Avec pytest installé dans le Python de QGIS, `pytest integration/ -v` fonctionn
 ## Vérifié
 
 - Suite unitaire : **56/56 réussis** (logique pure, stubs qgis).
-- Intégration : **17/17 réussis dans QGIS 4.4.1** (GEOS réel, PROJ réel,
+- Intégration : **18/18 réussis dans QGIS 4.4.1** (GEOS réel, PROJ réel,
   exécution headless via micromamba + conda-forge). Les tests d'intégration
   valident notamment la topologie GEOS et la zone UTM 35 sud pour Kinkondja.
 
