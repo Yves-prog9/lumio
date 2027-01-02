@@ -11,7 +11,7 @@ th { background: #e6edf3; text-align: left; }
 
 <h1>Lumio — aide</h1>
 <p>Lumio contrôle et retouche la couche des aires de vaccination d’une zone de santé, puis l’adapte au microplan.
-Il travaille toujours sur une <b>copie GeoPackage</b> : la couche d’origine ne change pas, chaque correction est notée dans un journal et presque tout s’annule.
+il travaille toujours sur une <b>copie GeoPackage</b> : la couche d’origine ne change pas, chaque correction est notée dans un journal et presque tout s’annule.
 Les équipes et cibles du microplan sont reprises telles quelles ; la population GRID3 sert seulement à placer la cible sur la carte.</p>
 
 <p class="toc"><a href="#demarrer">1. Démarrer</a> · <a href="#panneau">2. Le panneau</a> · <a href="#terrain">3. Contrôles de terrain</a> ·
@@ -31,7 +31,7 @@ Les équipes et cibles du microplan sont reprises telles quelles ; la population
 <tr><th>Bouton</th><th>Ce qu’il fait</th></tr>
 <tr><td>Examiner</td><td>Ouvre le cas choisi avec la correction proposée.</td></tr>
 <tr><td>Tout corriger</td><td>Corrige d’un coup tous les cas visibles du même type, avec aperçu.</td></tr>
-<tr><td>Recalculer</td><td>Relance tous les contrôles, y compris ceux de terrain, après une modification.</td></tr>
+<tr><td>Recalculer</td><td>Relance tous les contrôles, y compris les contrôles de terrain, après une modification.</td></tr>
 <tr><td>Liste des équipes</td><td>Compare les polygones à un fichier CSV ou Excel des équipes.</td></tr>
 <tr><td>Autres… (Retoucher)</td><td>Liste localité → équipe, re-coder les doublons, comparer aux limites des aires de santé, couleurs, champs.</td></tr>
 <tr><td>En bas</td><td>Annuler (plusieurs niveaux), Rapport Excel, Export final.</td></tr>
@@ -42,7 +42,7 @@ Les équipes et cibles du microplan sont reprises telles quelles ; la population
 <p><img src="terrain.png" width="320"></p>
 <table border="1" cellspacing="0">
 <tr><th>Contrôle</th><th>Ce qui est signalé</th></tr>
-<tr><td>Fentes</td><td>Traits fins dans une équipe ou écart de moins de 50 cm entre deux voisines. <b>Corriger</b> les referme.</td></tr>
+<tr><td>Fentes</td><td>Traits fins dans une équipe ou entre deux équipes voisines (écart de moins de 50 cm). <b>Corriger</b> les referme.</td></tr>
 <tr><td>Équipes entremêlées</td><td>Deux équipes de la même aire dans le même secteur.</td></tr>
 <tr><td>Équipe trop étalée</td><td>Un morceau au-delà du seuil (2 km par défaut) du reste de l’équipe.</td></tr>
 <tr><td>À cheval sur une rivière</td><td>Équipe des deux côtés d’un cours d’eau (choisir la couche avec <b>Rivières…</b>).</td></tr>
@@ -97,6 +97,9 @@ Double-cliquer un code dans le tableau pour saisir celui choisi par l’IT. Un c
 </table>
 <h2><a name="traces"></a>9. Traces GPS des équipes</h2>
 <p>Bouton <b>Traces GPS · fiche · présentation</b> (étape 3, Superviser). Elle utilise les positions des équipes (par exemple les Vaccine Buddy exportés de GTS) : une couche de points avec le code équipe et la date et heure.</p>
+<p><b>Connexion GTS…</b> importe directement les positions, sans export manuel. Le serveur par défaut est <i>https://gts.health/fastapi/odata/v1/</i>. Le compte doit avoir l’autorisation <b>API access</b>. Cliquer sur <b>Lister les rounds</b>, choisir un Tracking Round, ou saisir directement son identifiant numérique. L’import est en <b>lecture seule</b> : Lumio ne modifie rien sur le serveur.</p>
+<p>Les dates sont facultatives, inclusives et exprimées en UTC. Si elles sont renseignées, Lumio utilise <i>raw_track</i> par fenêtres de 24 heures, ce qui est recommandé pour les gros rounds. Les données OData peuvent avoir 1 à 3 heures de retard. L’import paginé peut être annulé sans laisser de couche partielle.</p>
+<p>Le <b>mot de passe n’est jamais enregistré</b> ; seuls le serveur, le nom d’utilisateur et le dernier round sont mémorisés. La couche temporaire EPSG:4326 est ajoutée au projet et sélectionnée automatiquement ; les champs <i>team_code</i>, <i>gps_time</i> et <i>temp_c</i> sont reconnus. Exportez la couche pour la conserver et protégez les noms, identifiants d’appareils et positions qu’elle contient. Le bouton <b>GTS…</b> de la fenêtre <b>Ratissage</b> offre le même import.</p>
 <ul>
 <li>Un <b>arrêt</b> = au moins 10 min dans un rayon de 50 m. Les trajets ne comptent pas.</li>
 <li>Le <b>point de départ commun</b> (où au moins 4 équipes commencent ou finissent la journée) est ignoré.</li>
@@ -111,5 +114,5 @@ Double-cliquer un code dans le tableau pour saisir celui choisi par l’IT. Un c
 <p>Décochez les rattachements que l’IT ne valide pas, puis <b>Appliquer les rattachements cochés</b>. « Annuler » remet la couche comme avant.</p>
 <p><b>Fiche de supervision…</b> écrit un classeur Excel (résumé, aires de santé, équipes avec alertes, morceaux non visités, détail par jour ; les comptes se font par équipe, une aire de vaccination par équipe) un PDF avec une carte par aire, et une <b>présentation PowerPoint</b> de 7 diapos (chiffres clés, entonnoir, carte des aires de santé, progression par jour, quatre cases visites × température, aires de santé à suivre) dont les graphiques restent modifiables dans PowerPoint. Indiquez la couche des limites des aires de santé pour que la carte en suive la forme. Le tout : vert = visité par son équipe, orange = par une autre équipe, rouge = non visité.</p>
 <p>Si la couche a un champ de température (par exemple <i>temp_c</i> des Vaccine Buddy), choisissez-le : la fiche ajoute les feuilles <b>Température</b> (temps passé sous 2 °C, entre 2 et 8 °C, entre 8 et 25 °C, au-dessus de 25 °C, maximum, plus long épisode au-dessus de 25 °C, par équipe) et <b>Température par heure</b>. Les mesures en dessous de -30 °C ou au-dessus de 60 °C sont ignorées.</p>
-<p class="leg">Lumio 3.1.0 · Yves Lumbu</p>
+<p class="leg">Lumio 3.3.0 · Yves Lumbu</p>
 </body></html>
