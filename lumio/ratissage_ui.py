@@ -43,7 +43,7 @@ class RatissageDialog(QDialog):
         saved = QgsProject.instance().mapLayer(setting('traces_points') or '')
         if saved is not None:
             self.points.setLayer(saved)
-        form.addRow(tr('Points GPS'), self._avec_bouton(self.points))
+        form.addRow(tr('Points GPS'), self._avec_bouton(self.points, gts=True))
         self.f_team, self.f_time = QComboBox(), QComboBox()
         form.addRow(tr('Code équipe'), self.f_team)
         form.addRow(tr('Date et heure'), self.f_time)
@@ -117,8 +117,8 @@ class RatissageDialog(QDialog):
         buttons.addWidget(close)
         box.addLayout(buttons)
 
-    def _avec_bouton(self, combo):
-        """Combo de couche + bouton « … » pour charger un fichier sans passer par le projet."""
+    def _avec_bouton(self, combo, gts=False):
+        """Combo de couche + chargement de fichier, et import GTS facultatif pour les GPS."""
         w = QWidget()
         h = QHBoxLayout(w)
         h.setContentsMargins(0, 0, 0, 0)
@@ -128,7 +128,23 @@ class RatissageDialog(QDialog):
         b.setToolTip(tr('Charger un fichier (GeoPackage, Shapefile, GeoJSON, KML, GPX)'))
         b.clicked.connect(lambda: self.dock.guard(lambda: self._charger(combo)))
         h.addWidget(b)
+        if gts:
+            gts_btn = QPushButton(tr('GTS…'))
+            gts_btn.setToolTip(tr('Importer directement les traces d’un Tracking Round GTS (lecture seule)'))
+            gts_btn.clicked.connect(lambda: self.dock.guard(self.connect_gts))
+            h.addWidget(gts_btn)
         return w
+
+    def connect_gts(self):
+        from .gts_ui import open_gts
+
+        def imported(layer):
+            self.points.setLayer(layer)
+            self.fill_gps_fields(layer)
+            set_setting('traces_points', layer.id())
+            self._maj_indice()
+
+        open_gts(self.dock, imported)
 
     def _charger(self, combo):
         path, _ = QFileDialog.getOpenFileName(
