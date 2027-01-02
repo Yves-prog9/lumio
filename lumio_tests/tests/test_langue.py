@@ -27,6 +27,7 @@ def test_traduction_vers_anglais():
     assert langue.langue() == "en"
     assert langue.tr("Aires de vaccination") == "Vaccination areas"
     assert langue.tr("Ouvrir le contrôle") == "Open the check"
+    assert langue.tr("Connexion GTS…") == "Connect to GTS…"
 
 
 def test_tr_ignore_les_non_chaines():

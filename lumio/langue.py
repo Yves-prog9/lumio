@@ -14,10 +14,12 @@ _ECOUTEURS = []
 def _charger():
     global _EN, _REV
     if _EN is None:
-        try:
-            _EN = json.loads((Path(__file__).parent / 'i18n' / 'en.json').read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            _EN = {}
+        _EN = {}
+        for path in sorted((Path(__file__).parent / 'i18n').glob('en*.json')):
+            try:
+                _EN.update(json.loads(path.read_text(encoding='utf-8')))
+            except (OSError, ValueError):
+                pass
         _REV = {v: k for k, v in _EN.items()}
     return _EN
 
