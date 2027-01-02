@@ -25,14 +25,14 @@ Microplan teams and targets are used as they are; GRID3 population is only used 
 <p>Fields recognised automatically, even misspelled: zonesante, airesante, team_code (or code_source), unique_id, ea_id_as (or ea_id_es), equipes. Missing unique_id, ea_id_as and equipes fields are created and calculated.</p>
 
 <h2><a name="panneau"></a>2. The panel: three steps</h2>
-<p>The panel follows the order of work: <b>1 Check</b>, <b>2 Edit</b>, <b>3 Supervise</b>. The list shows the points to check; clicking a row zooms to it. Filters (zone, area, team, type) reduce the list. Overlaps below the tolerance (10 m² by default) are ignored. Each button’s full name shows on hover.</p>
+<p>The panel follows the order of work: <b>1 Check</b>, <b>2 Edit</b>, <b>3 Supervise</b>. The list shows the points to check; clicking a row zooms to it. Filters (zone, area, team, type) narrow the list. Overlaps below the tolerance (10 m² by default) are ignored. Each button’s full name shows on hover.</p>
 <p><img src="en_panneau.png" width="300"></p>
 <table border="1" cellspacing="0">
 <tr><th>Button</th><th>What it does</th></tr>
 <tr><td>Review</td><td>Opens the selected case with the proposed fix.</td></tr>
 <tr><td>Fix all</td><td>Fixes all visible cases of the same type at once, with a preview.</td></tr>
 <tr><td>Recalculate</td><td>Runs all checks again, including field checks, after an edit.</td></tr>
-<tr><td>Team list</td><td>Compares polygons to a CSV or Excel team file.</td></tr>
+<tr><td>Team list</td><td>Compares polygons with a CSV or Excel team file.</td></tr>
 <tr><td>More… (Edit)</td><td>Locality → team list, recode duplicates, compare with health area boundaries, colours, fields.</td></tr>
 <tr><td>Bottom</td><td>Undo (several levels), Excel report, Final export.</td></tr>
 </table>
@@ -42,10 +42,10 @@ Microplan teams and targets are used as they are; GRID3 population is only used 
 <p><img src="en_terrain.png" width="320"></p>
 <table border="1" cellspacing="0">
 <tr><th>Check</th><th>What is flagged</th></tr>
-<tr><td>Slits</td><td>Thin lines inside a team or between two neighbouring teams (gap below 50 cm). <b>Fix</b> closes them.</td></tr>
+<tr><td>Slits</td><td>Thin lines inside a team, or a gap under 50 cm between two neighbours. <b>Fix</b> closes them.</td></tr>
 <tr><td>Intermixed teams</td><td>Two teams of the same area in the same sector.</td></tr>
 <tr><td>Team too spread out</td><td>A piece beyond the threshold (2 km by default) from the rest of the team.</td></tr>
-<tr><td>Across a river</td><td>Team on both banks of a watercourse (choose the layer with <b>Rivers…</b>).</td></tr>
+<tr><td>Across a river</td><td>A team on both banks of a river (choose the layer with <b>Rivers…</b>).</td></tr>
 <tr><td>Workload</td><td>Team target more than 30 % (adjustable) from the area average.</td></tr>
 <tr><td>Area</td><td><b>Fill</b> writes the surface in m² in the area field.</td></tr>
 </table>
@@ -89,9 +89,9 @@ Double-click a code in the table to enter the one chosen by the IT. An empty or 
 <h2><a name="problemes"></a>8. Common problems</h2>
 <table border="1" cellspacing="0">
 <tr><th>Situation</th><th>What to do</th></tr>
-<tr><td>Fix refused “new anomaly”</td><td>For an overlap, remove the shared area (Lumio offers it).</td></tr>
+<tr><td>Fix refused “new anomaly”</td><td>For an overlap, remove the shared area from the other polygon (Lumio offers it).</td></tr>
 <tr><td>Workload shows “—”</td><td>Set the microplan and population in Sources…</td></tr>
-<tr><td>Teams wanted is empty</td><td>The area name differs from the microplan: enter the number by hand.</td></tr>
+<tr><td>Teams wanted is empty</td><td>The area name differs in the microplan: enter the number by hand.</td></tr>
 <tr><td>Manual edit not taken into account</td><td>Recalculate.</td></tr>
 <tr><td>Two icons, Atlas Santé and Lumio</td><td>Uninstall Atlas Santé.</td></tr>
 </table>
