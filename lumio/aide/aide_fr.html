@@ -11,7 +11,7 @@ th { background: #e6edf3; text-align: left; }
 
 <h1>Lumio — aide</h1>
 <p>Lumio contrôle et retouche la couche des aires de vaccination d’une zone de santé, puis l’adapte au microplan.
-il travaille toujours sur une <b>copie GeoPackage</b> : la couche d’origine ne change pas, chaque correction est notée dans un journal et presque tout s’annule.
+Il travaille toujours sur une <b>copie GeoPackage</b> : la couche d’origine ne change pas, chaque correction est notée dans un journal et presque tout s’annule.
 Les équipes et cibles du microplan sont reprises telles quelles ; la population GRID3 sert seulement à placer la cible sur la carte.</p>
 
 <p class="toc"><a href="#demarrer">1. Démarrer</a> · <a href="#panneau">2. Le panneau</a> · <a href="#terrain">3. Contrôles de terrain</a> ·
@@ -31,7 +31,7 @@ Les équipes et cibles du microplan sont reprises telles quelles ; la population
 <tr><th>Bouton</th><th>Ce qu’il fait</th></tr>
 <tr><td>Examiner</td><td>Ouvre le cas choisi avec la correction proposée.</td></tr>
 <tr><td>Tout corriger</td><td>Corrige d’un coup tous les cas visibles du même type, avec aperçu.</td></tr>
-<tr><td>Recalculer</td><td>Relance tous les contrôles, y compris les contrôles de terrain, après une modification.</td></tr>
+<tr><td>Recalculer</td><td>Relance tous les contrôles, y compris ceux de terrain, après une modification.</td></tr>
 <tr><td>Liste des équipes</td><td>Compare les polygones à un fichier CSV ou Excel des équipes.</td></tr>
 <tr><td>Autres… (Retoucher)</td><td>Liste localité → équipe, re-coder les doublons, comparer aux limites des aires de santé, couleurs, champs.</td></tr>
 <tr><td>En bas</td><td>Annuler (plusieurs niveaux), Rapport Excel, Export final.</td></tr>
@@ -42,7 +42,7 @@ Les équipes et cibles du microplan sont reprises telles quelles ; la population
 <p><img src="terrain.png" width="320"></p>
 <table border="1" cellspacing="0">
 <tr><th>Contrôle</th><th>Ce qui est signalé</th></tr>
-<tr><td>Fentes</td><td>Traits fins dans une équipe ou entre deux équipes voisines (écart de moins de 50 cm). <b>Corriger</b> les referme.</td></tr>
+<tr><td>Fentes</td><td>Traits fins dans une équipe ou écart de moins de 50 cm entre deux voisines. <b>Corriger</b> les referme.</td></tr>
 <tr><td>Équipes entremêlées</td><td>Deux équipes de la même aire dans le même secteur.</td></tr>
 <tr><td>Équipe trop étalée</td><td>Un morceau au-delà du seuil (2 km par défaut) du reste de l’équipe.</td></tr>
 <tr><td>À cheval sur une rivière</td><td>Équipe des deux côtés d’un cours d’eau (choisir la couche avec <b>Rivières…</b>).</td></tr>
