@@ -14,8 +14,10 @@ Tests du plugin QGIS **Lumio** (aires de vaccination / microplans).
 | `tests/test_listes.py` | résolution des codes équipe, lecture « localité → équipe » |
 | `tests/test_georef.py` | géoréférencement : `solve_affine` (moindres carrés, points alignés) |
 | `tests/test_ratissage.py` | plan de ratissage : statuts visitée/frôlée/jamais approchée, priorité par population, CSV |
+| `tests/test_gts.py` | OData GTS : URL HTTPS, rounds, conversion, Basic Auth, pagination sûre, raw_track 24 h, erreurs, annulation |
 | `integration/test_geometrie_qgis.py` | **QGIS réel requis** : topologie `scan`/`find_gaps`, UTM, `parts_of`, `_shape` |
 | `integration/test_ratissage_qgis.py` | **QGIS réel requis** : ratissage de bout en bout (GPS + localités, UTM réel) |
+| `integration/test_gts_qgis.py` | **QGIS réel requis** : couche mémoire GTS WGS 84, géométrie, attributs, ajout au projet et champs reconnus |
 
 Les tests de `tests/` couvrent la logique pure : ils s'exécutent **sans QGIS**
 (les modules `qgis`/`osgeo` sont simulés par `conftest.py`).
@@ -54,10 +56,11 @@ Avec pytest installé dans le Python de QGIS, `pytest integration/ -v` fonctionn
 
 ## Vérifié
 
-- Suite unitaire : **56/56 réussis** (logique pure, stubs qgis).
-- Intégration : **18/18 réussis dans QGIS 4.4.1** (GEOS réel, PROJ réel,
+- Suite unitaire : **72/72 réussis** (logique pure et protocole GTS simulé, stubs qgis).
+- Intégration : **19/19 réussis dans QGIS 4.4.1** (GEOS réel, PROJ réel,
   exécution headless via micromamba + conda-forge). Les tests d'intégration
-  valident notamment la topologie GEOS et la zone UTM 35 sud pour Kinkondja.
+  valident notamment la topologie GEOS, la zone UTM 35 sud pour Kinkondja et
+  la création de la couche mémoire GTS dans QGIS.
 
 ### Rejouer l'intégration sans installation système (option)
 
@@ -73,5 +76,7 @@ PYTHONPATH=/tmp/qgis_env/share/qgis/python QT_QPA_PLATFORM=offscreen \
 
 - Les dialogues (`ControlDock`, boîtes Qt) et les exports Excel/PPTX ne sont pas
   couverts : ils relèvent d'un test manuel ou d'un QApplication complet.
+- Les tests GTS simulent le transport HTTP : aucun compte réel ni mot de passe n’est utilisé.
+  Une connexion à un serveur GTS avec un compte autorisé **API access** reste à valider sur le terrain.
 - `openpyxl` n'est pas requis : les imports du plugin sont paresseux (Excel a un
   repli GDAL). Le test `test_roster_excel…` est ignoré si openpyxl manque.

@@ -18,7 +18,7 @@ Ne modifier `qgisMaximumVersion` qu'après un essai manuel complet sur la versio
 cd Lumio            # ce dossier
 git init
 git add .
-git commit -m "Lumio 3.2.0 : contrôle des aires de vaccination et plan de ratissage"
+git commit -m "Lumio 3.3.0 : connexion GTS et plan de ratissage"
 git branch -M main
 git remote add origin https://github.com/VOTRE_PSEUDO/lumio.git
 git push -u origin main
