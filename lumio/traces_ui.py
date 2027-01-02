@@ -7,7 +7,7 @@ from qgis.gui import QgsMapLayerComboBox
 from qgis.PyQt.QtCore import QVariant, Qt
 from qgis.PyQt.QtWidgets import (QAbstractItemView, QApplication, QComboBox, QDialog, QDoubleSpinBox, QFormLayout,
                                  QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPushButton, QTableWidget,
-                                 QTableWidgetItem, QVBoxLayout)
+                                 QTableWidgetItem, QVBoxLayout, QWidget)
 
 from . import terrain as T
 from . import traces as TR
@@ -41,7 +41,15 @@ class TracesDialog(QDialog):
         saved = QgsProject.instance().mapLayer(setting('traces_points') or '')
         if saved is not None:
             self.points.setLayer(saved)
-        form.addRow(tr('Points GPS'), self.points)
+        source = QWidget()
+        source_row = QHBoxLayout(source)
+        source_row.setContentsMargins(0, 0, 0, 0)
+        source_row.addWidget(self.points, 1)
+        gts_btn = QPushButton(tr('Connexion GTS…'))
+        gts_btn.setToolTip(tr('Importer directement les traces d’un Tracking Round GTS (lecture seule)'))
+        gts_btn.clicked.connect(lambda: self.dock.guard(self.connect_gts))
+        source_row.addWidget(gts_btn)
+        form.addRow(tr('Points GPS'), source)
         self.f_team = QComboBox()
         self.f_time = QComboBox()
         form.addRow(tr('Code équipe'), self.f_team)
@@ -105,6 +113,16 @@ class TracesDialog(QDialog):
         close.clicked.connect(self.close)
         buttons.addWidget(close)
         box.addLayout(buttons)
+
+    def connect_gts(self):
+        from .gts_ui import open_gts
+
+        def imported(layer):
+            self.points.setLayer(layer)
+            self.fill_fields(layer)
+            set_setting('traces_points', layer.id())
+
+        open_gts(self.dock, imported)
 
     def fill_fields(self, layer):
         for combo in (self.f_team, self.f_time, self.f_temp):
